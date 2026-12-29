@@ -67,21 +67,20 @@ jobs:
 
           changed = not released
           if changed:
-              root = subprocess.run(
-                  ["git", "rev-list", "--max-parents=0", "HEAD"],
+              # The root commit may predate pyproject.toml, so start where the file was added.
+              added = subprocess.run(
+                  ["git", "log", "--diff-filter=A", "--format=%H", "--", "pyproject.toml"],
                   check=True,
                   capture_output=True,
                   text=True,
-              ).stdout.splitlines()[0]
+              ).stdout.splitlines()[-1]
               initial_file = subprocess.run(
-                  ["git", "show", f"{root}:pyproject.toml"],
-                  check=False,
+                  ["git", "show", f"{added}:pyproject.toml"],
+                  check=True,
                   capture_output=True,
                   text=True,
-              )
-              initial = current
-              if initial_file.returncode == 0:
-                  initial = tomllib.loads(initial_file.stdout)["project"]["version"]
+              ).stdout
+              initial = tomllib.loads(initial_file).get("project", {}).get("version")
               changed = current != initial
 
           with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:

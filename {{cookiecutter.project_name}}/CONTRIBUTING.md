@@ -34,6 +34,7 @@ You need Python 3.12+ and [uv]:
 
 1. Install [uv] if you haven't already.
    Refer to the [uv installation guide](https://docs.astral.sh/uv/getting-started/installation/).
+
 2. Synchronize the development virtual environment and dependencies:
 
    ```console

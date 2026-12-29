@@ -52,6 +52,9 @@ fail_under = 50
 fail_under = 20
 {% endif %}
 
+[tool.deptry]
+known_first_party = ["{{cookiecutter.package_name}}"]
+
 [tool.mypy]
 strict = true
 warn_unreachable = true
